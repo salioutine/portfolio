@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saliou TINE · Portfolio BTS SIO SISR</title>
+    <meta name="description" content="Portfolio de Saliou TINE, BTS SIO option SISR en alternance à l'Institut Curie : remplacement du parc de postes, infrastructure Windows Server 2025 sous Hyper-V, renouvellement des imprimantes, switch Cisco, réseau Cisco CCNA, veille et tableau de synthèse E5.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Saliou TINE">
+    <meta name="theme-color" content="#0d1a2c">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Portfolio Saliou TINE">
+    <meta property="og:title" content="Saliou TINE · Portfolio BTS SIO SISR">
+    <meta property="og:description" content="BTS SIO SISR en alternance : déploiement de postes, Windows Server 2025, imprimantes réseau, switch Cisco, réseau Cisco CCNA (OSPF, HSRP), veille et tableau de synthèse E5.">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Saliou TINE",
+      "jobTitle": "Étudiant BTS SIO option SISR, en alternance",
+      "description": "Étudiant en BTS Services informatiques aux organisations (option SISR), assistant technicien support en alternance à l'Institut Curie.",
+      "knowsAbout": ["Support informatique", "Déploiement de postes", "Windows Server", "Active Directory", "DNS", "DHCP", "GPO", "DFS", "Hyper-V", "PowerShell", "Cisco IOS", "VLAN", "OSPF", "HSRP", "Cisco Packet Tracer", "GLPI"]
+    }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/pages.css">
+    <link rel="stylesheet" href="styles/overlays.css">
+    <link rel="stylesheet" href="styles/veille.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/recherche.css">
+    <link rel="stylesheet" href="styles/hover.css">
+    <link rel="stylesheet" href="styles/saliou.css">
+    <link rel="stylesheet" href="styles/docs.css?v=2">
+    <script>
+        // Thème jour par défaut ; le choix de l'utilisateur est mémorisé.
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+        } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    </script>
+</head>
+<body>
+<a class="skip-link" href="#pages-container">Aller au contenu</a>
+
+<div class="app-container">
+    <!-- Sidebar (Générée par JS) -->
+    <aside id="sidebar" class="sidebar"></aside>
+
+    <!-- Contenu Principal -->
+    <main class="main-content">
+        <!-- En-tête profil (Généré par JS) -->
+        <header id="profile-header" class="profile-header"></header>
+
+        <!-- Conteneur des pages dynamiques -->
+        <div id="pages-container" class="pages-container" tabindex="-1">
+            <!-- Les sections s'injecteront ici -->
+        </div>
+    </main>
+</div>
+
+<!-- Modale Globale pour PDF et détails -->
+<div id="global-modal" class="modal-overlay hidden">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Aperçu du document">
+        <button id="close-modal" class="close-btn" type="button" aria-label="Fermer">&times;</button>
+        <div id="modal-body"></div>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/synthese.js"></script>
+<script src="js/competences.js"></script>
+<script src="js/veille-data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/veille.js"></script>
+<script src="js/recherche.js"></script>
+<script src="js/routage.js"></script>
+<noscript>
+    <article style="max-width:46rem;margin:2rem auto;padding:0 1.5rem;font-family:sans-serif;line-height:1.6">
+        <h1>Saliou TINE</h1>
+        <h2>BTS SIO option SISR · assistant technicien support en alternance</h2>
+        <p>Étudiant en 2e année de BTS SIO (option SISR) à l'IEF2I, en alternance à l'Institut Curie. Objectif : licence réseaux, puis master en cybersécurité.</p>
+        <h3>Réalisations</h3>
+        <ul>
+            <li>Remplacement du parc de postes (≈ 230 postes, site hospitalier, en autonomie).</li>
+            <li>Infrastructure Windows Server 2025 sous Hyper-V : Active Directory, DNS, DHCP, GPO, DFS.</li>
+            <li>Renouvellement des imprimantes, avec le prestataire.</li>
+            <li>Configuration d'un switch Cisco : VLAN, sécurisation, SSH.</li>
+            <li>Le réseau Contoso sous Cisco Packet Tracer (TP CCNA) : VLSM, OSPF, HSRP, ACL, SSH, tests de panne.</li>
+        </ul>
+        <p>Contact : <a href="mailto:tine.salioupro@gmail.com">tine.salioupro@gmail.com</a></p>
+        <p>Ce portfolio a besoin de JavaScript pour afficher toutes ses pages.</p>
+    </article>
+</noscript>
+</body>
+</html>

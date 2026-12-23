@@ -1,0 +1,268 @@
+/* =====================================================================
+   STYLE « DOCUMENTATION » : reprend l'univers visuel des dossiers PDF.
+   Fond bleu doux quadrillé, titres soulignés de vert, étiquettes vertes
+   en police « terminal », bandeaux bleu nuit et points lumineux.
+   Ce fichier se charge en dernier. Pour revenir à l'ancien style, il
+   suffit de retirer sa ligne <link> dans la page.
+   ===================================================================== */
+
+:root {
+  --mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --signal: #26ffa0;                      /* mode nuit : vert fluo */
+  --signal-rgb: 38, 255, 160;
+  --grid-line: rgba(255, 255, 255, .028);
+  --label: var(--signal);                       /* petites étiquettes vertes */
+  --glow: 0 0 10px rgba(var(--signal-rgb), .65);
+  --navy-panel:                           /* bandeau des couvertures */
+    radial-gradient(circle at 100% 0%, rgba(var(--signal-rgb), .24), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 24px 24px,
+    #13233a;
+}
+html[data-theme="light"] {
+  --signal: #12b070;                      /* mode jour : un seul vert, ni trop foncé ni fluo */
+  --signal-rgb: 18, 176, 112;
+  --texte-vert: var(--signal);            /* petits textes verts : même vert que le reste */
+  --bg-main: #edf2f8;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f3f6fa;
+  --card-gradient-end: #f7f9fc;
+  --border: #d5dfea;
+  --grid-line: rgba(13, 26, 44, .045);
+  --label: var(--signal);
+  --surface-tint: #f0f4f9;
+}
+
+/* ---------- Fond quadrillé ---------- */
+body {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* ---------- En-tête : le bandeau de couverture des dossiers ---------- */
+.profile-header {
+  position: relative; overflow: hidden;
+  padding: 2.2rem 2.4rem 2.2rem 2.8rem;
+  border-radius: var(--radius);
+  background: var(--navy-panel);
+  box-shadow: 0 12px 30px rgba(13, 26, 44, .2);
+}
+.profile-header::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  background: var(--signal); box-shadow: 0 0 18px rgba(var(--signal-rgb), .6);
+}
+.profile-header .avatar { border-color: rgba(var(--signal-rgb), .5); box-shadow: 0 0 30px rgba(var(--signal-rgb), .2); }
+.profile-header .avatar::before { display: none; }
+.profile-header .profile-info h2,
+.profile-header .profile-info:hover h2 { color: #fff; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-bottom: .6rem; }
+.profile-info h2::after { content: "."; color: var(--signal); text-shadow: 0 0 14px rgba(var(--signal-rgb), .8); }
+.profile-header .profile-info h3 { font: 600 .9rem/1.5 var(--mono); color: var(--signal); }
+.profile-header .profile-info p { color: #c3d0e0; }
+
+/* ---------- Titres soulignés de vert ---------- */
+.section-title {
+  width: fit-content; max-width: 100%;
+  font-weight: 800; letter-spacing: -.015em;
+  padding-bottom: .45rem;
+  border-bottom: 3px solid var(--signal);
+}
+.section-title::before { content: "›"; font-family: var(--mono); color: var(--signal); margin-right: .55rem; }
+.syn-top .section-title { margin-bottom: .6rem; }
+
+.cp-head h3, .veille-title, .veille-method-title, .news-header h3, .real-block h3, .syn-legend h3 {
+  width: fit-content;
+  padding-bottom: .3rem;
+  border-bottom: 2px solid var(--signal);
+}
+.proj-title::after {
+  content: ""; display: block; width: 42px; height: 3px; margin-top: .5rem;
+  border-radius: 3px; background: var(--signal);
+  transition: width .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
+}
+.project-card:hover .proj-title::after { width: 96px; box-shadow: var(--glow); }
+
+/* ---------- Étiquettes vertes, police « terminal » ---------- */
+.node-date, .proj-date, .proj-lieu, .job-meta, .vm-label, .cp-panel h4, .syn-id dt,
+.news-source, .nav-index, .syn-table td.syn-periode, .theme-toggle-caption {
+  font-family: var(--mono);
+}
+.node-date, .vm-label, .cp-panel h4, .syn-id dt { color: var(--label); font-weight: 600; }
+.node-date { font-size: .8rem; }
+.job-meta { font-size: .78rem; }
+.proj-date, .proj-lieu { font-size: .74rem; }
+.cp-panel h4, .syn-id dt, .vm-label { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
+.syn-table td.syn-periode { font-size: .8rem; }
+.proj-tech, .job-tech-pill, .cp-tools span { font-family: var(--mono); font-size: .72rem; font-weight: 500; }
+
+/* ---------- Points lumineux ---------- */
+.timeline::before { background: var(--signal); }
+.timeline-branch::before { border-color: var(--signal); }
+html[data-theme="dark"] .timeline::before { background: rgba(var(--signal-rgb), .4); }
+html[data-theme="dark"] .timeline-branch::before { border-color: rgba(var(--signal-rgb), .4); }
+.node-dot { background: radial-gradient(circle, var(--signal) 0 3px, #e5f6ee 3.6px); border: 1px solid var(--signal); box-shadow: none; }
+html[data-theme="dark"] .node-dot { background: radial-gradient(circle, var(--signal) 0 3px, #14373f 3.6px); border-color: rgba(var(--signal-rgb), .4); }
+.node-content { position: relative; }
+.node-content::after {
+  content: ""; position: absolute; top: 1.2rem; right: 1.2rem; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--signal); box-shadow: var(--glow);
+}
+.nav-item.active .nav-index { text-shadow: 0 0 10px rgba(var(--signal-rgb), .8); }
+
+/* ---------- Cartes : ombre douce, contour vert au survol ---------- */
+.node-content, .job-card, .cp-panel, .real-block, .syn-id, .syn-scroll, .syn-details, .vm-group, .veille-article {
+  box-shadow: 0 4px 12px rgba(13, 26, 44, .06);
+}
+.node-content:hover, .job-card:hover { border-color: rgba(var(--signal-rgb), .7); }
+
+/* ---------- Éléments bleu nuit : onglet actif, tableau, veille ---------- */
+.cp-tab.active {
+  background: var(--navy-panel); border-color: #13233a; color: #fff;
+  box-shadow: inset 5px 0 var(--signal), 0 8px 20px rgba(13, 26, 44, .18);
+}
+.cp-tab.active .cp-tab-icon { background: rgba(var(--signal-rgb), .14); color: var(--signal); }
+
+.syn-table thead th { background: #0d1a2c; color: #fff; border-color: #24374f; border-bottom: 3px solid var(--signal); }
+.syn-table thead th small { color: #9fb0c6; }
+.syn-table thead .syn-comp-num { background: var(--signal); color: #0d1a2c; box-shadow: 0 0 10px rgba(var(--signal-rgb), .45); }
+
+.vm-focus { background: var(--navy-panel); box-shadow: inset 6px 0 var(--signal), 0 8px 20px rgba(13, 26, 44, .18); }
+.vm-focus::after { display: none; }   /* la lueur du bandeau remplace le cercle */
+.veille-stats .news-card { border-left-color: var(--signal); }
+.stat-num { color: var(--signal); }
+
+/* =====================================================================
+   UN SEUL VERT partout : boutons, pastilles, onglets, interrupteur, textes.
+   Pour changer la teinte : --signal et --signal-rgb, en haut du fichier
+   (une valeur pour le mode nuit, une pour le mode jour).
+   ===================================================================== */
+html[data-theme], html[data-theme="light"] .sidebar {
+  --accent: var(--signal);
+  --accent-rgb: var(--signal-rgb);
+  --accent-light: var(--signal);
+  --on-accent: #0d1a2c;
+  --accent-soft: rgba(var(--signal-rgb), .14);
+  --accent-soft-border: rgba(var(--signal-rgb), .45);
+  --ink-green: var(--signal);
+}
+html[data-theme="dark"] { --cyan: var(--signal); --cyan-rgb: var(--signal-rgb); }
+html[data-theme="light"] {
+  --ink-green: var(--texte-vert); --label: var(--texte-vert); --cyan: var(--signal); --accent-light: var(--signal);
+  --accent-soft: #e5f6ee;
+  --accent-soft-border: var(--signal);
+}
+
+/* Textes et petites icônes sur fond clair */
+html[data-theme="light"] :is(
+  .job-role, .job-tasks li, .proj-lieu, .proj-date i, .syn-id a, .syn-docs li i, .syn-group th,
+  .real-docs a, .veille-sources a, .cp-link, .cp-proof i, .cp-proof-cta, .job-real-link,
+  .vm-source-main small, .vm-source i, .live-badge, .veille-article ul li)::before { color: var(--ink-green); }
+html[data-theme="light"] :is(
+  .job-role, .proj-lieu, .proj-date i, .syn-id a, .syn-docs li i, .syn-group th,
+  .real-docs a, .veille-sources a, .cp-link, .cp-proof i, .cp-proof-cta, .job-real-link,
+  .vm-source-main small, .vm-source i, .live-badge,
+  .syn-link:hover strong, .timeline-node:hover .node-title, .job-tech-pill:hover, .proj-tech:hover,
+  .syn-details summary:hover, .news-card:hover .news-source, .search-item:hover .search-text strong,
+  a.contact-line:hover > i:last-child) { color: var(--ink-green); }
+html[data-theme="light"] :is(.cp-link, .job-real-link):hover { color: var(--on-accent); }
+html[data-theme="light"] :is(.main-content, .modal-content, .search-overlay) :focus-visible { outline-color: var(--ink-green); }
+
+/* Boutons et pastilles pleins, avec leur lueur */
+.real-chip .syn-comp-num { box-shadow: 0 0 12px rgba(var(--signal-rgb), .55); }
+.theme-toggle-indicator::after, .status-dot, .live-dot { background: var(--accent); box-shadow: 0 0 9px rgba(var(--signal-rgb), .8); }
+html[data-theme="light"] .theme-toggle-indicator::after { box-shadow: 0 0 9px rgba(var(--signal-rgb), .8); }
+
+/* Icônes : vert lumineux sur bleu nuit */
+.cp-big-icon, .cp-tab-icon, .cp-check, .vm-tool-icon { background: #13233a; color: var(--accent); }
+html[data-theme="dark"] :is(.cp-big-icon, .cp-tab-icon, .cp-check, .vm-tool-icon) { background: rgba(var(--signal-rgb), .13); }
+
+/* Verts écrits en dur dans les autres feuilles */
+.parcours-logo.parcours-icon, .contact-line-icon, .pb-kicker, .pb-title b, .avatar-initials::after, .vm-pill i { color: var(--signal); }
+.parcours-logo.parcours-icon, .pb-kicker, .vm-pill { border-color: rgba(var(--signal-rgb), .4); }
+.project-banner::before, .avatar::before, .vm-eyebrow { background: var(--signal); }
+.pb-ports i.on { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 8px rgba(var(--signal-rgb), .8); }
+.live-badge { border-color: var(--accent-soft-border); background: var(--accent-soft); }
+
+/* Étiquettes, boutons, filtre actif, option SISR et coches : la pastille des documentations */
+:is(.proj-type, .proj-btn, .filter-chip.active, .sidebar-action-primary, .syn-opt.on) {
+  font-family: var(--mono); font-weight: 600;
+  background: #e5f6ee; color: var(--signal);
+  border: 1px solid #9fdcc0; border-radius: 999px;
+}
+.proj-btn { font-size: .84rem; }
+.syn-cell.on .syn-check { background: #e5f6ee; color: var(--signal); border: 1px solid #9fdcc0; box-shadow: none; }
+.filter-chip.active span { background: rgba(17, 112, 74, .14); }
+html[data-theme="dark"] .filter-chip.active span { background: rgba(var(--signal-rgb), .18); }
+:is(.proj-btn, .sidebar-action-primary):hover { background: #d3f0e2; color: #0b5537; border-color: var(--signal); box-shadow: 0 0 16px rgba(var(--signal-rgb), .4); }
+html[data-theme="dark"] :is(.proj-type, .proj-btn, .filter-chip.active, .sidebar-action-primary, .syn-opt.on, .syn-cell.on .syn-check) { background: rgba(var(--signal-rgb), .1); color: var(--signal); border-color: rgba(var(--signal-rgb), .4); }
+html[data-theme="dark"] :is(.proj-btn, .sidebar-action-primary):hover { background: rgba(var(--signal-rgb), .18); border-color: var(--signal); }
+
+/* Flèche des expériences : même style au survol et quand la carte est ouverte */
+:is(.job-header:hover, .job-card.active) .job-chevron { background: #e5f6ee; color: var(--signal); border-color: #9fdcc0; }
+html[data-theme="dark"] :is(.job-header:hover, .job-card.active) .job-chevron { background: rgba(var(--signal-rgb), .1); color: var(--signal); border-color: rgba(var(--signal-rgb), .4); }
+
+/* Mode jour : en-tête du profil et en-tête du tableau sur fond blanc */
+html[data-theme="light"] .profile-header {
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(13, 26, 44, .07);
+}
+html[data-theme="light"] .profile-header::before { box-shadow: none; }
+html[data-theme="light"] .profile-info h2::after { text-shadow: none; }
+html[data-theme="light"] .profile-header .avatar { border-color: #9fdcc0; box-shadow: 0 6px 18px rgba(13, 26, 44, .14); }
+html[data-theme="light"] .profile-header .profile-info h2 { color: var(--text-primary); }
+html[data-theme="light"] .profile-header .profile-info h3 { color: var(--label); }
+html[data-theme="light"] .profile-header .profile-info p { color: var(--text-secondary); }
+
+html[data-theme="light"] .syn-table thead th { background: #fff; color: var(--text-primary); border-color: var(--border); border-bottom-color: var(--signal); }
+html[data-theme="light"] .syn-table thead th small { color: var(--text-secondary); }
+html[data-theme="light"] .syn-table thead .syn-comp-num { background: #e5f6ee; color: var(--signal); border: 1px solid #9fdcc0; box-shadow: none; }
+
+/* Mode nuit : la lumière verte éclaire le fond de la page, l'en-tête reste uni */
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(var(--signal-rgb), .07), transparent 50%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 30px 30px, 30px 30px;
+  background-attachment: fixed, scroll, scroll;
+}
+html[data-theme="dark"] .profile-header { background: #13233a; border: 1px solid var(--border); }
+
+/* Onglet sélectionné des Compétences : même style que le bouton « Dossier technique » */
+html[data-theme] .cp-tab.active { font-family: var(--mono); background: #e5f6ee; color: var(--signal); border-color: #9fdcc0; box-shadow: none; }
+html[data-theme] .cp-tab.active strong { font-size: .88rem; font-weight: 600; }
+html[data-theme="light"] .cp-tab.active .cp-tab-icon { background: #fff; color: var(--signal); }
+html[data-theme="dark"] .cp-tab.active { background: rgba(var(--signal-rgb), .1); border-color: rgba(var(--signal-rgb), .4); }
+
+html[data-theme="light"] :is(.proj-type, .proj-btn, .filter-chip.active, .sidebar-action-primary, .syn-opt.on, .cp-tab.active) { color: var(--texte-vert); }
+
+/* Mode jour : ronds d'icônes en vert très clair */
+html[data-theme="light"] :is(.cp-big-icon, .cp-tab-icon, .cp-check, .vm-tool-icon, .contact-line-icon) { background: #e5f6ee; color: var(--signal); }
+html[data-theme="light"] :is(.cp-big-icon, .cp-check) { box-shadow: 0 0 0 1px #9fdcc0; }
+
+/* Veille : le sujet suivi en carte simple sur toute la largeur, sources et outils dessous */
+.vm-layout { grid-template-columns: minmax(0, 1fr); }
+html[data-theme] .vm-focus { background: var(--bg-surface); border: 1px solid var(--border); box-shadow: inset 6px 0 var(--signal), 0 4px 12px rgba(13, 26, 44, .06); padding-left: 2.2rem; }
+.vm-focus h3 { color: var(--text-primary); }
+.vm-focus p { color: var(--text-secondary); max-width: 85ch; }
+html[data-theme] .vm-eyebrow { font-family: var(--mono); font-weight: 600; background: #e5f6ee; color: var(--texte-vert); border: 1px solid #9fdcc0; }
+html[data-theme="dark"] .vm-eyebrow { background: rgba(var(--signal-rgb), .1); color: var(--signal); border-color: rgba(var(--signal-rgb), .4); }
+.vm-pill { background: var(--surface-tint); border-color: var(--border); color: var(--text-primary); }
+.vm-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vm-source { height: 100%; }
+.vm-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 1100px) { .vm-sources, .vm-tools { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 900px) {
+  .profile-header { padding: 1.6rem 1.4rem 1.6rem 1.7rem; }
+}
+@media print {
+  /* mêmes couleurs lisibles à l'impression, que le site soit en mode jour ou nuit */
+  html[data-theme] { --text-primary: #000; --text-secondary: #3a4e68; --bg-surface: #fff; --label: #11704a; --accent: #12915f; --on-accent: #fff; --border: #999; }
+  html[data-theme] body { background-image: none; }
+  .syn-table thead th small { color: #000; }
+  .syn-check path { stroke-dashoffset: 0 !important; }
+  html[data-theme] .syn-cell.on .syn-check { background: #000; color: #fff; border-color: #000; }
+}

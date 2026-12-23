@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="BTS">
+  <rect width="200" height="200" fill="#ffffff"/>
+  <g transform="translate(0 18.5)">
+  <!-- BTS -->
+  <g fill="none" stroke="#3b3b3d" stroke-width="19">
+    <path d="M21.5 35.5H43Q55 35.5 55 47.5V54Q55 66 43 66H21.5M43 66Q57 66 57 78V86.5Q57 98.5 45 98.5H21.5M21.5 26V108"/>
+    <path d="M73 35.5H129M101 35.5V108"/>
+    <path d="M179 54V47.5Q179 35.5 167 35.5H157Q145 35.5 145 47.5V52Q145 61 153 64L171 70Q179 73 179 82V86.5Q179 98.5 167 98.5H157Q145 98.5 145 86.5V80"/>
+  </g>
+  <!-- Carrés -->
+  <rect x="12" y="120" width="17" height="17" fill="#c1272d"/>
+  <rect x="36" y="120" width="17" height="17" fill="#35d3e8"/>
+  <rect x="60" y="120" width="17" height="17" fill="#c9a640"/>
+  <rect x="84" y="120" width="17" height="17" fill="#4cc552"/>
+  </g>
+</svg>

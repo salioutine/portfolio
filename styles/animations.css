@@ -1,0 +1,88 @@
+/* ================= ANIMATIONS ================= */
+/* Les animations se rejouent à chaque changement de page (display none -> block). */
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes drawLine { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes tick { to { stroke-dashoffset: 0; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes floatDot { 0%,100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .45); } 50% { box-shadow: 0 0 0 9px rgba(var(--accent-rgb), 0); } }
+
+/* Titres de page */
+.page-section.active .section-title { animation: slideIn .5s cubic-bezier(.2,.7,.2,1) backwards; }
+
+/* Parcours : la ligne se dessine, puis les étapes apparaissent une à une */
+.page-section.active .timeline::before { transform-origin: top; animation: drawLine 1s ease-out backwards; }
+.page-section.active .timeline-node { animation: rise .6s cubic-bezier(.2,.7,.2,1) backwards; }
+.page-section.active .timeline-node:nth-child(1) { animation-delay: .10s; }
+.page-section.active .timeline-node:nth-child(2) { animation-delay: .25s; }
+.page-section.active .timeline-node:nth-child(3) { animation-delay: .40s; }
+.page-section.active .timeline-node:nth-child(4) { animation-delay: .55s; }
+.page-section.active .timeline-node:nth-child(n+5) { animation-delay: .70s; }
+/* Seule l'étape en cours (la première) pulse */
+.timeline-node:first-child .node-dot { animation: floatDot 2.8s ease-in-out infinite; }
+
+/* Cartes : apparition en cascade + soulèvement au survol */
+.page-section.active .project-card,
+.page-section.active .cert-card { animation: pop .55s cubic-bezier(.2,.7,.2,1) backwards; }
+.page-section.active :is(.projects-grid, .cert-grid) > :nth-child(1) { animation-delay: .05s; }
+.page-section.active :is(.projects-grid, .cert-grid) > :nth-child(2) { animation-delay: .15s; }
+.page-section.active :is(.projects-grid, .cert-grid) > :nth-child(3) { animation-delay: .25s; }
+.page-section.active :is(.projects-grid, .cert-grid) > :nth-child(4) { animation-delay: .35s; }
+.page-section.active :is(.projects-grid, .cert-grid) > :nth-child(n+5) { animation-delay: .45s; }
+.project-card, .cert-card { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.project-card:hover, .cert-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(0,0,0,.14); border-color: var(--accent); }
+.project-image { transition: transform .5s ease; }
+.project-card:hover .project-image { transform: scale(1.05); }
+.project-card { overflow: hidden; }
+.proj-btn, .cert-btn, .sidebar-action, .syn-print { transition: transform .2s, background .2s, border-color .2s, box-shadow .2s; }
+.proj-btn:hover, .cert-btn:hover, .sidebar-action:hover, .syn-print:hover { transform: translateY(-2px); }
+.proj-btn:active, .cert-btn:active, .sidebar-action:active, .syn-print:active { transform: translateY(0) scale(.97); }
+.job-card { transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.job-card:hover { border-color: var(--accent); }
+
+/* Menu latéral */
+.nav-item { transition: background .25s, color .25s, transform .25s; }
+.nav-item:hover { transform: translateX(4px); }
+.nav-item .nav-index { transition: transform .25s; }
+.nav-item:hover .nav-index, .nav-item.active .nav-index { transform: scale(1.15); }
+
+/* En-tête profil */
+.profile-header { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
+
+/* Tableau de synthèse : lignes en cascade, coches qui se dessinent */
+.page-section.active .syn-id { animation: rise .5s ease backwards; }
+.page-section.active .syn-table tbody tr { animation: rise .5s ease backwards; }
+.page-section.active .syn-table tbody tr:nth-child(1) { animation-delay: .10s; }
+.page-section.active .syn-table tbody tr:nth-child(2) { animation-delay: .17s; }
+.page-section.active .syn-table tbody tr:nth-child(3) { animation-delay: .24s; }
+.page-section.active .syn-table tbody tr:nth-child(4) { animation-delay: .31s; }
+.page-section.active .syn-table tbody tr:nth-child(5) { animation-delay: .38s; }
+.page-section.active .syn-table tbody tr:nth-child(6) { animation-delay: .45s; }
+.page-section.active .syn-table tbody tr:nth-child(7) { animation-delay: .52s; }
+.page-section.active .syn-table tbody tr:nth-child(n+8) { animation-delay: .6s; }
+.syn-check path { stroke-dasharray: 20; stroke-dashoffset: 20; }
+.page-section.active .syn-check path { animation: tick .45s ease-out .6s forwards; }
+.syn-table tbody tr:not(.syn-group) { transition: background .2s; }
+.syn-table tbody tr:not(.syn-group):hover { background: rgba(var(--accent-rgb), .06); }
+
+/* Visites suivantes d'une page : pas de nouvelle cascade (voir interactions.js) */
+.page-section.seen *:not(.cp-panel):not(.node-dot),
+.page-section.seen *::before { animation: none !important; }
+.page-section.seen .syn-check path { stroke-dashoffset: 0; }
+
+/* Fenêtres (contact, documents, images) : légère apparition */
+@keyframes modalIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal-overlay:not(.hidden) .modal-content { animation: modalIn .3s cubic-bezier(.2,.7,.2,1); }
+
+/* Point « En direct » de la veille */
+@keyframes blink { 50% { opacity: .35; } }
+
+/* Changement de thème instantané et uniforme */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* On coupe les animations automatiques (apparition, pulsation) mais on garde
+     les transitions de survol : elles répondent à une action de l'utilisateur. */
+  *, *::before, *::after { animation: none !important; }
+  .syn-check path { stroke-dashoffset: 0; }
+}

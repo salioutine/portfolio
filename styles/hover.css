@@ -1,0 +1,242 @@
+/* ================= SURVOLS (hover) ================= */
+/* Éléments qui n'avaient pas de réaction au survol. Uniquement sur les appareils à souris. */
+@media (hover: hover) {
+  /* Profil */
+  .avatar { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+  .avatar:hover { transform: scale(1.06) rotate(-2deg); box-shadow: 0 10px 28px rgba(var(--accent-rgb), .35); }
+  .profile-info h2 { transition: color .25s, letter-spacing .35s; }
+  .profile-info:hover h2 { color: var(--accent); letter-spacing: .02em; }
+  .brand-copy h1 { transition: color .25s; }
+  .brand:hover .brand-copy h1 { color: var(--accent); }
+
+  /* Parcours */
+  .parcours-logo, .job-logo, .timeline img { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .timeline-node:hover .parcours-logo { transform: scale(1.1) rotate(-3deg); }
+  .node-dot { transition: transform .3s; }
+  .timeline-node:hover .node-dot { transform: scale(1.35); }
+  .node-title { transition: color .25s; }
+  .timeline-node:hover .node-title { color: var(--accent); }
+  .job-tech-pill, .proj-tech, .real-chip { transition: transform .2s, background .2s, border-color .2s, color .2s; }
+  .job-tech-pill:hover, .proj-tech:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+  .real-chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .job-chevron { transition: transform .3s, background .2s; }
+  .job-header:hover .job-chevron { transform: scale(1.12); }
+
+  /* Certifications */
+  .cert-logo, .cert-icon { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .cert-card:hover .cert-logo, .cert-card:hover .cert-icon { transform: scale(1.1) rotate(-3deg); }
+  .cert-badge { transition: background .25s, color .25s; }
+  .cert-card:hover .cert-badge { background: var(--accent); color: var(--on-accent); }
+
+  /* Tableau de synthèse */
+  .syn-id { transition: border-color .25s, box-shadow .25s; }
+  .syn-id:hover { border-color: var(--accent); box-shadow: 0 8px 22px rgba(0,0,0,.08); }
+  .syn-opt { transition: transform .2s, border-color .2s; }
+  .syn-opt:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .syn-comp { transition: background .2s; }
+  .syn-comp:hover { background: rgba(var(--accent-rgb), .16); }
+  .syn-comp-num { transition: transform .25s; }
+  .syn-comp:hover .syn-comp-num, .real-chip:hover .syn-comp-num { transform: scale(1.18) rotate(-6deg); }
+  .syn-cell { transition: background .2s; }
+  .syn-cell.on:hover { background: rgba(var(--accent-rgb), .25); }
+  .syn-check { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .syn-cell:hover .syn-check { transform: scale(1.3); }
+  .syn-group th { transition: background .25s; }
+  .syn-group:hover th { background: rgba(var(--accent-rgb), .22); }
+  .syn-details { transition: border-color .25s; }
+  .syn-details:hover { border-color: var(--accent); }
+  .syn-details summary { transition: color .2s; }
+  .syn-details summary:hover { color: var(--accent); }
+  .syn-legend-item { transition: transform .25s; }
+  .syn-legend-item:hover { transform: translateX(4px); }
+
+  /* Pages détail + compétences */
+  .real-block { transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s; }
+  .real-block:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+  .real-comp li { transition: padding-left .25s, background .25s; border-radius: 8px; }
+  .real-comp li:hover { padding-left: .6rem; background: rgba(var(--accent-rgb), .08); }
+  .real-docs a { transition: letter-spacing .25s; }
+  .real-docs a:hover { letter-spacing: .02em; }
+
+  /* Veille */
+  .veille-card { transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s; }
+  .veille-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 26px rgba(0,0,0,.1); }
+  .veille-sources a { transition: letter-spacing .25s; }
+  .veille-sources a:hover { letter-spacing: .02em; }
+  .veille-article { transition: border-color .3s, box-shadow .3s; }
+  .veille-article:hover { box-shadow: 0 10px 28px rgba(0,0,0,.08); }
+  .live-badge { transition: transform .25s; }
+  .live-badge:hover { transform: scale(1.06); }
+  .news-source { transition: color .2s; }
+  .news-card:hover .news-source { color: var(--accent); }
+
+  /* Barre latérale */
+  .social-link i { transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .social-link:hover i { transform: scale(1.25) rotate(-8deg); }
+  .location-status { transition: transform .25s; }
+  .location-status:hover { transform: translateX(3px); }
+  .status-dot { transition: transform .25s; }
+  .location-status:hover .status-dot { transform: scale(1.5); }
+  .section-title { transition: letter-spacing .35s; }
+  .page-section.active .section-title:hover { letter-spacing: .02em; }
+  .mobile-menu-toggle { transition: transform .2s, background .2s; }
+  .mobile-menu-toggle:hover { transform: scale(1.06); }
+
+  /* Fenêtres */
+  .modal-content { transition: box-shadow .3s; }
+  .search-text strong { transition: color .2s; }
+  .search-item:hover .search-text strong { color: var(--accent); }
+  .search-trigger kbd, .search-field kbd { transition: border-color .2s, color .2s; }
+  .search-trigger:hover kbd { border-color: var(--accent); color: var(--accent); }
+  .filter-chip span { transition: background .2s, transform .2s; }
+  .filter-chip:hover span { transform: scale(1.1); }
+}
+
+/* ================= TRANSITIONS DOUCES (global) =================
+   Tout élément qui réagit au survol s'anime dans les deux sens
+   (entrée ET sortie), avec une courbe douce. */
+body :is(
+  .avatar,
+  .brand .brand-copy h1,
+  .btn-submit,
+  .cert-btn,
+  .cert-card,
+  .cert-card .cert-badge,
+  .cert-card .cert-icon,
+  .cert-card .cert-logo,
+  .close-btn,
+  .cv-btn-elite,
+  .filter-chip,
+  .filter-chip span,
+  .job-card,
+  .job-header,
+  .job-header .job-chevron,
+  .job-tech-pill,
+  .live-badge,
+  .location-status,
+  .location-status .status-dot,
+  .mobile-menu-toggle,
+  .modal-content.lightbox-mode .close-btn,
+  .nav-item,
+  .nav-item .nav-index,
+  .news-card,
+  .news-card .news-source,
+  .news-link,
+  .node-content,
+  .page-section.active .section-title,
+  .pdf-open-link,
+  .profile-info h2,
+  .proj-btn,
+  .proj-btn-alt,
+  .proj-tech,
+  .proj-type,
+  .project-card,
+  .project-card .project-image,
+  .proof-btn img,
+  .real-back,
+  .real-block,
+  .real-chip,
+  .real-chip .syn-comp-num,
+  .real-comp li,
+  .real-docs a,
+  .search-item,
+  .search-item .search-text strong,
+  .search-trigger,
+  .search-trigger kbd,
+  .sidebar-action,
+  .sidebar-action-primary,
+  .sidebar-theme-control .theme-toggle,
+  .social-link,
+  .social-link i,
+  .syn-cell .syn-check,
+  .syn-cell.on,
+  .syn-comp,
+  .syn-comp .syn-comp-num,
+  .syn-details,
+  .syn-details summary,
+  .syn-group th,
+  .syn-id,
+  .syn-legend-item,
+  .syn-link,
+  .syn-link strong,
+  .syn-opt,
+  .syn-print,
+  .syn-table tbody tr,
+  .syn-table tbody tr:not(.syn-group),
+  .theme-toggle,
+  .timeline-node .node-dot,
+  .timeline-node .node-title,
+  .timeline-node .parcours-logo,
+  .veille-article,
+  .veille-card,
+  .veille-image,
+  .veille-sources a
+) {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity, letter-spacing, padding-left, filter;
+  transition-duration: .45s;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+body :is(.cp-tab, .cp-tab-icon, .cp-link, .cp-proof, .cp-proof i, .cp-tools span, .job-real-link) {
+  transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: .45s;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.cp-tools span:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+/* ================= FINITIONS : OMBRES ET SURVOLS =================
+   1. Une seule échelle d'ombres, teintée selon le thème
+      (ombres chaudes sur le crème, plus profondes sur le graphite).
+   2. Seuls les éléments cliquables bougent au survol.
+   3. Plus de rotation ni de changement d'espacement des lettres :
+      ces effets faisaient « sauter » le texte. */
+:root {
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px rgba(0,0,0,.20);
+  --shadow-md: 0 2px 4px rgba(0,0,0,.30), 0 8px 20px rgba(0,0,0,.28);
+  --shadow-lg: 0 6px 12px rgba(0,0,0,.35), 0 18px 40px rgba(0,0,0,.40);
+  --shadow-ring: 0 0 0 1px rgba(var(--accent-rgb), .35);
+}
+html[data-theme="light"] {
+  --shadow-sm: 0 1px 2px rgba(13,26,44,.06), 0 2px 6px rgba(13,26,44,.06);
+  --shadow-md: 0 2px 4px rgba(13,26,44,.06), 0 10px 24px rgba(13,26,44,.10);
+  --shadow-lg: 0 6px 14px rgba(13,26,44,.08), 0 22px 44px rgba(13,26,44,.14);
+  --shadow-ring: 0 0 0 1px rgba(var(--accent-rgb), .30);
+}
+
+/* Cartes cliquables : repos discret, survol qui soulève légèrement */
+.project-card, .cert-card { box-shadow: var(--shadow-sm); }
+.modal-content, .modal-content.contact-style { box-shadow: var(--shadow-lg); }
+
+@media (hover: hover) {
+  .project-card:hover, .cert-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-soft-border, var(--accent));
+    box-shadow: var(--shadow-lg), var(--shadow-ring);
+  }
+  .project-card:hover .project-image { transform: scale(1.04); }
+  .job-card:hover, .news-card:hover { box-shadow: var(--shadow-md); }
+  .proj-btn:hover, .cert-btn:hover, .sidebar-action:hover, .syn-print:hover, .job-real-link:hover, .btn-submit:hover { box-shadow: var(--shadow-md); }
+
+  /* Éléments non cliquables : ils ne bougent plus */
+  .profile-info:hover h2 { color: inherit; letter-spacing: normal; }
+  .page-section.active .section-title:hover { letter-spacing: normal; }
+  .real-docs a:hover, .veille-sources a:hover { letter-spacing: normal; text-decoration: underline; text-underline-offset: 3px; }
+  .live-badge:hover, .location-status:hover, .syn-legend-item:hover, .syn-id:hover { transform: none; box-shadow: none; }
+  .location-status:hover .status-dot { transform: none; }
+  .real-block:hover { transform: none; box-shadow: none; }
+  .veille-card:hover { transform: none; box-shadow: var(--shadow-md); }
+  .veille-article:hover { box-shadow: none; }
+
+  /* Effets plus sobres : léger agrandissement, sans rotation */
+  .avatar:hover { transform: scale(1.03); box-shadow: 0 10px 28px rgba(var(--accent-rgb), .30); }
+  .timeline-node:hover .parcours-logo, .cert-card:hover .cert-logo, .cert-card:hover .cert-icon { transform: scale(1.06); }
+  .social-link:hover i { transform: scale(1.15); }
+  .syn-comp:hover .syn-comp-num, .real-chip:hover .syn-comp-num { transform: scale(1.12); }
+
+  /* La liste des compétences glisse sans recalculer la mise en page */
+  .real-comp li:hover { padding-left: 0; transform: translateX(6px); }
+}
+.real-comp li { transition-property: transform, background-color !important; }
+
+/* Bouton enfoncé : petit retour visuel sur tous les boutons */
+:where(.proj-btn, .cert-btn, .sidebar-action, .syn-print, .job-real-link, .btn-submit, .filter-chip, .cp-tab):active { transform: translateY(0) scale(.97); }
